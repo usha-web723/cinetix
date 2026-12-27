@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CineTix | Movie Ticket Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1>CINETIX</h1>
+    <p>Movie Ticket Booking</p>
+    <span>YOUR CINEMA. YOUR EXPERIENCE.</span>
+  </header>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+    <button id="openCart">🛒 Cart (<span id="cartCount">0</span>)</button>
+  </nav>
+
+  <main id="home">
+    <section class="welcome">
+      <p class="gold-text">WELCOME TO CINETIX</p>
+      <h2>Lights. Camera. Book!</h2>
+      <p>Find your favourite movies and book your cinema tickets.</p>
+      <a href="#movies" class="explore">Explore Movies</a>
+    </section>
+
+    <section class="movies-section" id="movies">
+      <div class="section-heading">
+        <div>
+          <p class="gold-text">NOW SHOWING</p>
+          <h2>Featured Movies</h2>
+        </div>
+        <span id="movieCount">8 Movies</span>
+      </div>
+
+      <div class="filters">
+        <input type="search" id="searchMovie"
+          placeholder="Search movies...">
+
+        <select id="genreFilter">
+          <option value="all">All Genres</option>
+          <option value="Action">Action</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Drama">Drama</option>
+          <option value="Thriller">Thriller</option>
+        </select>
+      </div>
+
+      <div class="movie-grid" id="movieGrid"></div>
+      <p id="noMovies" hidden>No movies found.</p>
+    </section>
+
+    <section class="about" id="about">
+      <p class="gold-text">ABOUT US</p>
+      <h2>Welcome to CineTix</h2>
+      <p>
+        CineTix is a movie ticket booking website where users can
+        explore movies, select showtimes and book tickets easily.
+        Enjoy a simple and convenient cinema experience.
+      </p>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <h2>CINETIX</h2>
+    <p>Movie Ticket Booking</p>
+    <p>Contact: support@cinetix.example</p>
+    <p>© 2024 CineTix. All Rights Reserved.</p>
+  </footer>
+
+  <!-- Booking popup -->
+  <div class="modal" id="bookingModal">
+    <div class="modal-box">
+      <button class="close" id="closeBooking">×</button>
+      <h2 id="bookingTitle">Book Tickets</h2>
+
+      <label for="bookingDate">Select Date</label>
+      <input type="date" id="bookingDate">
+
+      <label for="showTime">Select Show</label>
+      <select id="showTime">
+        <option>10:00 AM</option>
+        <option>01:30 PM</option>
+        <option>04:30 PM</option>
+        <option>07:30 PM</option>
+      </select>
+
+      <label for="ticketQuantity">Number of Tickets</label>
+      <select id="ticketQuantity">
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+      </select>
+
+      <p id="bookingPrice"></p>
+      <button class="primary-btn" id="addToCart">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart popup -->
+  <div class="modal" id="cartModal">
+    <div class="modal-box">
+      <button class="close" id="closeCart">×</button>
+      <h2>My CineTix Cart</h2>
+      <div id="cartItems"></div>
+      <h3 id="cartTotal">Total: ₹0</h3>
+      <button class="primary-btn" id="checkout">
+        Confirm Booking
+      </button>
+      <p class="note">Demo checkout only. No real payment is collected.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
